@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCHTOFF CRM · Справочник продавца — вся техника</title>
+<meta name="description" content="CRM-справочник продавца-консультанта: вся техника магазина schtoff.by — варочные поверхности, вытяжки, духовые шкафы, микроволновые печи, посудомойки, мойки, смесители и аксессуары. Понятные объяснения, подбор и сравнение двух моделей.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e1251b'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial' font-size='38' font-weight='800' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-head">
+    <a class="brand" href="#overview" onclick="activateTab('overview');return false;" aria-label="SCHTOFF CRM — на главную">
+      <span class="brand-mark">S</span>
+      <span class="brand-copy"><b>SCHTOFF</b><span>CRM · Справочник продавца</span></span>
+    </a>
+    <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Закрыть меню" onclick="toggleSidebar(false)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <a class="workspace-switch" href="#overview" onclick="activateTab('overview');return false;">
+    <span class="ws-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 18 9 5 9-5"/></svg></span>
+    <span class="ws-copy"><b>Вся техника магазина</b><span id="wsMeta">427 товаров · 12 категорий</span></span>
+  </a>
+
+  <nav class="sidebar-nav" aria-label="Разделы">
+    <div class="nav-group">
+      <div class="nav-label">Главное</div>
+      <button class="tab nav-item is-active" data-tab="overview" data-label="Обзор" type="button" role="tab">
+        <span class="nav-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <span class="nav-txt">Обзор</span>
+      </button>
+      <button class="tab nav-item" data-tab="guide" data-label="Как выбрать — для новичка" type="button" role="tab">
+        <span class="nav-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg></span>
+        <span class="nav-txt">Как выбрать — для новичка</span>
+      </button>
+      <button class="tab nav-item" data-tab="compare" data-label="Сравнить 2 модели" type="button" role="tab">
+        <span class="nav-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M10 12h4"/></svg></span>
+        <span class="nav-txt">Сравнить 2 модели</span>
+      </button>
+      <button class="tab nav-item" data-tab="picker" data-label="Подбор по параметрам" type="button" role="tab">
+        <span class="nav-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h7M15 18h5"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></svg></span>
+        <span class="nav-txt">Подбор по параметрам</span>
+      </button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Каталог</div>
+      <div id="catalogNav"></div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Материалы</div>
+      <button class="tab nav-item" data-tab="glossary" data-label="Словарь новичка" type="button" role="tab">
+        <span class="nav-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M17 7h2v13h-8"/><path d="M8 8h6M8 12h6"/></svg></span>
+        <span class="nav-txt">Словарь новичка</span>
+      </button>
+      <button class="tab nav-item" data-tab="faq" data-label="Вопросы и фразы" type="button" role="tab">
+        <span class="nav-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.7-.8L3 21l1.8-4.7A8.2 8.2 0 0 1 3.5 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/></svg></span>
+        <span class="nav-txt">Вопросы и фразы</span>
+      </button>
+      <button class="tab nav-item" data-tab="table" data-label="Все товары" type="button" role="tab">
+        <span class="nav-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v16"/></svg></span>
+        <span class="nav-txt">Все товары</span>
+        <span class="nav-count" id="navAllCount">427</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="sidebar-foot">
+    <div class="side-status"><span class="dot"></span><span>Цены с schtoff.by<br><b id="lastUpdated">обновляются автоматически</b></span></div>
+    <div class="side-actions">
+      <a class="btn btn-sm" href="Schtoff_catalog_tablica.xlsx" download title="Скачать таблицу Excel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>Excel
+      </a>
+      <button class="btn btn-sm" type="button" onclick="window.print()" title="Распечатать">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Печать
+      </button>
+    </div>
+  </div>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
+
+<!-- ================= MAIN ================= -->
+<div class="main">
+  <header class="topbar">
+    <button class="mobile-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="breadcrumb"><span class="bc-root">База знаний</span><span class="sep">/</span><b id="crumb">Обзор</b></div>
+    <div class="top-actions">
+      <div class="global-search search-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="globalSearch" class="input" type="search" placeholder="Поиск по всей технике…" autocomplete="off" aria-label="Глобальный поиск по товарам">
+        <kbd>/</kbd>
+        <div class="search-pop" id="searchPop"></div>
+      </div>
+      <a class="btn btn-sm top-hide" href="Schtoff_catalog_tablica.xlsx" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span>Excel</span>
+      </a>
+      <button class="btn btn-sm top-hide" type="button" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span>Печать</span>
+      </button>
+      <div class="avatar" title="Продавец-консультант">ПК</div>
+    </div>
+  </header>
+
+  <div class="page">
+
+  <!-- ================= ОБЗОР ================= -->
+  <section class="tab-panel is-active" id="tab-overview" role="tabpanel">
+    <div class="page-head">
+      <div>
+        <h1>Обзор</h1>
+        <p class="sub">Вся техника магазина schtoff.by в одном справочнике: 12 категорий, 427 товаров. Можно быстро подобрать модель, сравнить две позиции и понять, чем они отличаются — даже если вы новичок.</p>
+      </div>
+      <div class="head-actions">
+        <button class="btn btn-primary" type="button" onclick="activateTab('compare')">Сравнить 2 модели</button>
+        <button class="btn" type="button" onclick="activateTab('guide')">Как выбрать</button>
+      </div>
+    </div>
+
+    <div class="kpi-row" id="overviewKpis"></div>
+
+    <div class="page-section">
+      <div class="section-bar"><h2>Категории</h2><span class="hint">нажмите на карточку, чтобы открыть товары</span></div>
+      <div class="cat-grid" id="overviewCats"></div>
+    </div>
+
+    <div class="overview-grid">
+      <div class="overview-col">
+        <div class="panel">
+          <div class="panel-head"><h2>С чего начать новичку</h2></div>
+          <div class="panel-body" style="display:flex;flex-direction:column;gap:10px">
+            <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><div><b>1. Разберитесь в категориях.</b> Откройте раздел <button class="linklike" onclick="activateTab('guide')">«Как выбрать»</button> — там простыми словами написано, что это за техника, какие бывают виды и что спросить у покупателя.</div></div>
+            <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><div><b>2. Не знаете слово?</b> Загляните в <button class="linklike" onclick="activateTab('glossary')">«Словарь новичка»</button>: Flex Zone, Booster, конвекция, рециркуляция, A+++ и другие термины объяснены по-человечески.</div></div>
+            <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><div><b>3. Сравните две модели.</b> В разделе <button class="linklike" onclick="activateTab('compare')">«Сравнить 2 модели»</button> выберите категорию и две позиции — таблица сама покажет, что у них одинаково, а что отличается, и подсветит различия.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="overview-col">
+        <div class="panel">
+          <div class="panel-head"><h2>Что внутри справочника</h2></div>
+          <div class="panel-body" style="display:flex;flex-direction:column;gap:9px">
+            <div class="notice"><div><b>Только актуальные товары каталога.</b> Варочные поверхности, вытяжки, духовые шкафы, микроволновки, посудомойки, мойки, смесители, вентиляторы, шкафы подогрева посуды, фильтры, аксессуары и грили. Бренды: SCHTOFF, ELLECI, CATA, CIARKO, EDESA.</div></div>
+            <div class="notice"><div><b>Цены обновляются каждый день.</b> Скрипт забирает актуальные цены с schtoff.by по расписанию; дата обновления видна внизу бокового меню. Если цена «по запросу» — уточняйте у поставщика.</div></div>
+            <div class="notice warn"><div><b>Перед продажей сверяйте вырез и габариты.</b> У варочных поверхностей и моек размеры ниши/выреза могут отличаться даже у моделей одной ширины. Все спорные места отмечены значком «Сверьте».</div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Быстрый переход</h2></div>
+          <div class="quick-links" id="quickLinks"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= КАК ВЫБРАТЬ ================= -->
+  <section class="tab-panel" id="tab-guide" role="tabpanel">
+    <div class="page-head">
+      <div>
+        <h1>Как выбрать — для новичка</h1>
+        <p class="sub">Шпаргалка на первые дни работы. Здесь простыми словами: что это за техника, чем виды отличаются, какие вопросы задать покупателю и какие слова он может использовать.</p>
+      </div>
+    </div>
+    <div class="page-section">
+      <div class="section-bar"><h2>3 шага продажи</h2></div>
+      <div class="guide-steps">
+        <div class="guide-step"><span class="gnum">1</span><h3>Поймите задачу</h3><p>Спросите, для чего техника: готовить каждый день, большая семья, маленькая кухня, замена старой или ремонт с нуля. Так вы поймёте категорию и формат.</p></div>
+        <div class="guide-step"><span class="gnum">2</span><h3>Задайте 3–4 вопроса</h3><p>Размеры и место установки, тип (газ/индукция, встраиваемая/отдельностоящая), важные функции, бюджет. Вопросы для каждой категории — ниже.</p></div>
+        <div class="guide-step"><span class="gnum">3</span><h3>Предложите 2 варианта</h3><p>Не перегружайте: покажите 2 модели в рамках бюджета и откройте <b>«Сравнить 2 модели»</b> — таблица сама объяснит разницу.</p></div>
+      </div>
+    </div>
+    <div class="page-section">
+      <div class="section-bar"><h2>Категории простыми словами</h2><span class="hint">что это, что спросить и что означают параметры</span></div>
+      <div class="panel"><div id="guideCats"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= СРАВНЕНИЕ ================= -->
+  <section class="tab-panel" id="tab-compare" role="tabpanel">
+    <div class="page-head">
+      <div>
+        <h1>Сравнить 2 модели</h1>
+        <p class="sub">Выберите категорию и две модели — например, две варочные поверхности или две микроволновки. Таблица покажет все параметры, подсветит отличия и напишет простыми словами, в чём разница.</p>
+      </div>
+    </div>
+    <div class="panel cmp-panel">
+      <div class="cmp-row">
+        <div class="cmp-field">
+          <label for="cmpCat">Категория</label>
+          <select id="cmpCat" class="select"></select>
+        </div>
+        <div class="cmp-field grow">
+          <label for="cmpA">Модель A</label>
+          <select id="cmpA" class="select"></select>
+        </div>
+        <div class="cmp-field grow">
+          <label for="cmpB">Модель B</label>
+          <select id="cmpB" class="select"></select>
+        </div>
+        <button class="btn" id="cmpSwap" type="button" title="Поменять модели местами">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>Поменять
+        </button>
+      </div>
+      <div class="cmp-presets">
+        <span class="lbl">Быстрые пары:</span>
+        <button class="btn btn-sm" type="button" data-preset="hobs">Две варочные</button>
+        <button class="btn btn-sm" type="button" data-preset="microwaves">Две микроволновки</button>
+        <button class="btn btn-sm" type="button" data-preset="hoods">Две вытяжки</button>
+        <button class="btn btn-sm" type="button" data-preset="dishwashers">Две посудомойки</button>
+        <button class="btn btn-sm" type="button" data-preset="ovens">Два духовых шкафа</button>
+        <button class="btn btn-sm" type="button" data-preset="sinks">Две мойки</button>
+      </div>
+      <div class="cmp-actions">
+        <label class="cmp-check"><input type="checkbox" id="cmpOnlyDiff"> Показывать только отличия</label>
+        <span class="result-note" id="cmpCount" style="margin-left:auto"></span>
+      </div>
+    </div>
+    <div class="cmp-heads" id="cmpHeads"></div>
+    <div class="cmp-summary panel" id="cmpSummary"></div>
+    <div class="panel table-card" style="box-shadow:var(--shadow-xs)">
+      <div class="tbl-wrap">
+        <table class="tbl cmp-tbl" id="cmpTable">
+          <thead><tr><th>Параметр</th><th id="cmpThA">Модель A</th><th id="cmpThB">Модель B</th><th>Что это значит</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПОДБОР ================= -->
+  <section class="tab-panel" id="tab-picker" role="tabpanel">
+    <div class="page-head">
+      <div>
+        <h1>Подбор по параметрам</h1>
+        <p class="sub">Выберите категорию, бренд и бюджет — список обновится сразу. В каждой строке видно главное о модели и кнопки «Сравнить» и «Подробнее».</p>
+      </div>
+    </div>
+    <div class="picker-layout" id="pickerRoot">
+      <aside class="panel filters-panel">
+        <div class="panel-head"><h2>Фильтры</h2><button id="pReset" class="btn btn-ghost btn-sm" type="button">Сбросить</button></div>
+        <div class="filter-group">
+          <label class="filter-label" for="pCat">Категория</label>
+          <select id="pCat" class="select"></select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="pBrand">Бренд</label>
+          <select id="pBrand" class="select"></select>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Бюджет <output id="pBudgetOut">без ограничений</output></div>
+          <input id="pBudget" type="range" min="15" max="8600" step="25" value="8600">
+          <div class="range-scale"><span>15 BYN</span><span>8 600 BYN</span></div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Ещё</div>
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="pSale"> Только акции и скидки</label>
+            <label class="check"><input type="checkbox" id="pSchtoff"> Только бренд SCHTOFF</label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="pSearch">Поиск по слову</label>
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input id="pSearch" class="input" type="search" placeholder="Flex, гриль, белый, 60 см…">
+          </div>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="pSort">Сортировка</label>
+          <select id="pSort" class="select">
+            <option value="price_asc">Сначала дешевле</option>
+            <option value="price_desc">Сначала дороже</option>
+            <option value="name">По названию (А–Я)</option>
+          </select>
+        </div>
+      </aside>
+      <div>
+        <div class="picker-results-head"><h2>Подходящие товары</h2><span class="picker-count" id="pickerCount">…</span></div>
+        <div class="result-list" id="pickerResults"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= СЛОВАРЬ ================= -->
+  <section class="tab-panel" id="tab-glossary" role="tabpanel">
+    <div class="page-head">
+      <div>
+        <h1>Словарь новичка</h1>
+        <p class="sub">Что означают слова из карточек и сравнений — простыми словами. Найдите термин через поиск или выберите категорию. В зелёной строке — готовая фраза, которой можно объяснить покупателю.</p>
+      </div>
+    </div>
+    <div class="gloss-toolbar">
+      <div class="search-field" style="max-width:420px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="glossSearch" class="input" type="search" placeholder="Найти термин: Flex, конвекция, A+++, рециркуляция…">
+      </div>
+      <span class="result-note" id="glossCount" style="margin-left:0"></span>
+    </div>
+    <div class="filter-seg" id="glossCats" style="margin-bottom:14px"></div>
+    <div class="panel"><div class="panel-body"><div class="gloss-grid" id="glossList"></div></div></div>
+  </section>
+
+  <!-- ================= ВОПРОСЫ ================= -->
+  <section class="tab-panel" id="tab-faq" role="tabpanel">
+    <div class="page-head">
+      <div>
+        <h1>Вопросы и фразы</h1>
+        <p class="sub">Частые вопросы покупателей по всем категориям и готовые сценарии «если… — то…». Можно говорить почти дословно.</p>
+      </div>
+    </div>
+    <div class="page-section">
+      <div class="section-bar"><h2>Частые вопросы</h2></div>
+      <div class="panel"><div class="faq-list" id="faqList"></div></div>
+    </div>
+    <div class="page-section">
+      <div class="section-bar"><h2>Готовые фразы: «если… — то…»</h2><span class="hint">модели кликабельны — открывается карточка</span></div>
+      <div class="panel"><div class="panel-body"><div class="script-grid" id="scriptList"></div></div></div>
+    </div>
+  </section>
+
+  <!-- ================= ВСЕ ТОВАРЫ ================= -->
+  <section class="tab-panel" id="tab-table" role="tabpanel">
+    <div class="page-head">
+      <div>
+        <h1>Все товары</h1>
+        <p class="sub">427 товаров в одной таблице. Фильтруйте по категории и бренду, ищите по названию или характеристике, сортируйте по цене. Кнопка «Сравнить» открывает сравнение с другой моделью.</p>
+      </div>
+    </div>
+    <div class="panel data-panel">
+      <div class="data-tools">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <input id="tableSearch" class="input" type="search" placeholder="Поиск: вытяжка, 60 см, гриль, нержавеющая сталь…" aria-label="Поиск по таблице">
+        </div>
+        <select id="tableCat" class="select" aria-label="Категория"></select>
+        <select id="tableBrand" class="select" aria-label="Бренд"></select>
+        <a class="btn btn-sm" href="Schtoff_catalog_tablica.xlsx" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>Скачать Excel
+        </a>
+        <span class="result-note">Показано: <b id="tableCount">…</b></span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="allTable">
+          <thead>
+            <tr>
+              <th data-key="category">Категория <span class="arr">↕</span></th>
+              <th data-key="brand">Бренд <span class="arr">↕</span></th>
+              <th data-key="model">Модель <span class="arr">↕</span></th>
+              <th data-key="price">Цена, BYN <span class="arr">↕</span></th>
+              <th data-key="highlight">Коротко о модели <span class="arr">↕</span></th>
+              <th style="cursor:default">Действия</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="data-foot">Цена «по запросу» означает, что на сайте она не опубликована. «Сравнить» открывает раздел сравнения с выбранной моделью — вторую можно поменять в списке. Данные каталога schtoff.by.</div>
+    </div>
+  </section>
+
+  <!-- сюда JS добавит страницы категорий -->
+  <div id="categoryPanels"></div>
+
+  <div class="page-foot">
+    <p><b>SCHTOFF CRM · Справочник продавца-консультанта.</b> Собрано по открытым материалам каталога schtoff.by: 427 товаров, 12 категорий, бренды SCHTOFF, ELLECI, CATA, CIARKO, EDESA. Цены обновляются скриптом; характеристики и комплектация могут меняться — перед продажей сверяйте карточку товара, руководство и техлист.</p>
+    <span>Внутренний материал для работы с покупателями</span>
+  </div>
+
+  </div><!-- /page -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- модальное окно товара -->
+<div class="modal" id="productModal" aria-hidden="true">
+  <div class="modal-inner" role="dialog" aria-modal="true" aria-label="Карточка товара">
+    <button class="modal-close" id="productModalClose" type="button" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="productModalBody"></div>
+  </div>
+</div>
+
+<script src="data/catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

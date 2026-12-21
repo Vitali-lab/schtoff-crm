@@ -1,0 +1,9 @@
+# Альтернатива GitHub Pages: статический сайт без бэкенда.
+# Netlify → Add new site → Import from Git → этот репозиторий.
+# Build command обновляет цены перед публикацией, publish — папка site.
+[build]
+  command = "node scripts/update-prices.mjs"
+  publish = "site"
+
+[build.environment]
+  NODE_VERSION = "20"
