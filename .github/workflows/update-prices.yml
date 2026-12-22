@@ -2,8 +2,10 @@ name: Update prices daily and deploy
 
 on:
   schedule:
-    # 04:00 UTC = 07:00 по Минску (UTC+3)
-    - cron: '0 4 * * *'
+    # 04:00–08:00 UTC = 07:00–11:00 по Минску.
+    # Несколько запусков подряд — страховка от задержек/пропусков cron на стороне GitHub.
+    # Если цены не изменились, коммит и деплой пропускаются.
+    - cron: '0 4-8 * * *'
   workflow_dispatch:
 
 permissions:
@@ -44,25 +46,31 @@ jobs:
           python scripts/build-xlsx.py
 
       - name: Commit updated prices and Excel
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data/prices.json site/Schtoff_catalog_tablica.xlsx
           if git diff --staged --quiet; then
             echo "No price changes"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore: update prices $(date -u +%Y-%m-%d)"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Setup Pages
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         uses: actions/configure-pages@v5
 
       - name: Upload site artifact
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
       - name: Deploy to GitHub Pages
         id: deployment
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         uses: actions/deploy-pages@v4

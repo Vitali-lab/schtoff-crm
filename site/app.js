@@ -112,7 +112,13 @@
       r.old_price = (p.old_price != null && r.price != null && Number(p.old_price) > r.price) ? Number(p.old_price) : null;
     });
     const el = $('#lastUpdated');
-    if (el && data.updated_label) el.textContent = 'цены на ' + data.updated_label;
+    if (el && data.updated_label) {
+      el.textContent = 'цены на ' + data.updated_label;
+      if (data.updated_at) {
+        const ageH = (Date.now() - new Date(data.updated_at).getTime()) / 3600000;
+        if (ageH > 36) { el.textContent = '⚠ цены от ' + data.updated_label + ' — обновление задерживается'; el.style.color = '#b54708'; }
+      }
+    }
   }
   async function loadPrices() {
     if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
