@@ -30,7 +30,7 @@ python -m pip install openpyxl && python scripts/build-xlsx.py   # опцион�
 В репозитории уже лежат workflows:
 
 - `.github/workflows/pages.yml` — публикация папки `site` на GitHub Pages при каждом пуше в `main`.
-- `.github/workflows/update-prices.yml` — запускается по расписанию **каждый час с 04:00 до 08:00 UTC (07:00–11:00 Минск)**: `update-prices.mjs` забирает цены, пересобирает Excel, коммитит изменения и публикует сайт. Если цены не изменились — коммит и деплой пропускаются. Несколько запусков подряд страхуют от задержек или пропусков cron на стороне GitHub (scheduled workflows у GitHub — best-effort). Можно запустить вручную: Actions → «Update prices daily and deploy» → Run workflow.
+- `.github/workflows/update-prices.yml` — запускается по расписанию **каждый час с 03:00 до 08:00 UTC (06:00–11:00 Минск)**: `update-prices.mjs` забирает цены, пересобирает Excel, коммитит изменения и публикует сайт. Если цены не изменились — коммит и деплой пропускаются. Несколько запусков подряд страхуют от задержек или пропусков cron на стороне GitHub (scheduled workflows у GitHub — best-effort). Можно запустить вручную: Actions → «Update prices daily and deploy» → Run workflow.
 
 После первого пуша включите Pages: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Сайт будет доступен по адресу `https://<username>.github.io/<repo>/`.
 
