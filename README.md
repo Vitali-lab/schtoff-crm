@@ -25,12 +25,39 @@ node scripts/update-prices.mjs
 python -m pip install openpyxl && python scripts/build-xlsx.py   # опционально: пересобрать Excel
 ```
 
-### GitHub Pages + ежедневное расписание (рекомендуется)
+### Обновление цен на своём сервере (рекомендуется для schtoff.by)
 
-В репозитории уже лежат workflows:
+GitHub Actions не может забирать цены с schtoff.by: сайт отдаёт `403 Forbidden` на запросы с IP-адресов GitHub (проверено — блокируются и API, и обычные страницы). Поэтому обновление запускается с обычного «домашнего» IP — на вашем сервере или Mac.
+
+В репозитории:
+
+- `server/update_prices.py` — обновление цен (Python 3.8+, только стандартная библиотека).
+- `server/update_and_push.sh` — обновляет `site/data/prices.json`, при изменении коммитит и пушит в `main` → GitHub Pages пересобирает сайт.
+
+На сервере (пример):
+
+```bash
+# 1. Один раз: доступ к репозиторию (deploy key с правом записи или PAT) и клонирование
+git clone git@github.com:Vitali-lab/schtoff-crm.git ~/schtoff-crm
+cd ~/schtoff-crm
+python3 server/update_prices.py --site site   # проверка
+
+# 2. Cron: каждый день в 07:00 по времени сервера
+crontab -e
+# 0 7 * * * /bin/sh $HOME/schtoff-crm/server/update_and_push.sh >> $HOME/schtoff-crm/price-update.log 2>&1
+```
+
+Если на сервере не настроен git-доступ для push — нужно добавить SSH deploy key с правом записи (Settings → Deploy keys → Add deploy key → Allow write access) либо использовать fine-grained PAT. Пароль от GitHub в скриптах не храним.
+
+Альтернатива без git на сервере: запускать только `python3 server/update_prices.py --site /путь/к/сайту`, если сайт раздаётся с этого же сервера (nginx и т. п.), — тогда `prices.json` обновится локально без GitHub.
+
+### GitHub Pages (деплой сайта)
+
+
+
+В репозитории лежит workflow:
 
 - `.github/workflows/pages.yml` — публикация папки `site` на GitHub Pages при каждом пуше в `main`.
-- `.github/workflows/update-prices.yml` — запускается по расписанию **каждый час с 03:00 до 08:00 UTC (06:00–11:00 Минск)**: `update-prices.mjs` забирает цены, пересобирает Excel, коммитит изменения и публикует сайт. Если цены не изменились — коммит и деплой пропускаются. Несколько запусков подряд страхуют от задержек или пропусков cron на стороне GitHub (scheduled workflows у GitHub — best-effort). Можно запустить вручную: Actions → «Update prices daily and deploy» → Run workflow.
 
 После первого пуша включите Pages: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Сайт будет доступен по адресу `https://<username>.github.io/<repo>/`.
 
